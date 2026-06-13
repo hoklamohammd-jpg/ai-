@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI - الذكاء الاصطناعي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #fff;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00d4ff, #7b2cbf, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .ai-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .section h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            font-size: 1.4em;
+            margin: 20px 0 15px 0;
+            color: #ff006e;
+        }
+
+        .what-is-ai {
+            font-size: 1.1em;
+            color: #ddd;
+        }
+
+        .what-is-ai ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .what-is-ai li {
+            padding: 10px 0;
+            padding-right: 30px;
+            position: relative;
+        }
+
+        .what-is-ai li::before {
+            content: "✦";
+            position: absolute;
+            right: 0;
+            color: #00d4ff;
+        }
+
+        .examples-box {
+            background: rgba(0,212,255,0.1);
+            border-right: 4px solid #00d4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .examples-box h3 {
+            color: #00d4ff;
+            margin-top: 0;
+        }
+
+        .examples-box ul {
+            list-style: none;
+        }
+
+        .examples-box li {
+            padding: 8px 0;
+            padding-right: 25px;
+            position: relative;
+        }
+
+        .examples-box li::before {
+            content: "→";
+            position: absolute;
+            right: 0;
+            color: #00d4ff;
+        }
+
+        .field-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px 0;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .field-card h3 {
+            color: #7b2cbf;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+
+        .field-card .examples {
+            color: #bbb;
+            margin-top: 10px;
+        }
+
+        .field-card .examples strong {
+            color: #fff;
+        }
+
+        .roadmap {
+            background: rgba(255,0,110,0.1);
+            border-right: 4px solid #ff006e;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .roadmap h2 {
+            color: #ff006e;
+        }
+
+        .roadmap ol {
+            padding-right: 25px;
+        }
+
+        .roadmap li {
+            padding: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .roadmap .highlight {
+            background: rgba(255,0,110,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .roadmap .highlight strong {
+            color: #ff006e;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .footer .heart {
+            color: #ff006e;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, #7b2cbf, #ff006e, transparent);
+            margin: 30px 0;
+            border-radius: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="ai-icon">🤖</div>
+            <h1>AI</h1>
+            <div class="subtitle">Artificial Intelligence = الذكاء الاصطناعي</div>
+            <p style="color:#888; margin-top:10px;">دليلك الشامل لفهم عالم الذكاء الاصطناعي</p>
+        </div>
+
+        <!-- What is AI -->
+        <div class="section">
+            <h2>🧠 ببساطة، إيه هو الـ AI؟</h2>
+            <div class="what-is-ai">
+                <p style="margin-bottom:20px;">
+                    هو إننا نخلي الكمبيوتر أو البرنامج يعمل حاجات كانت محتاجة <strong style="color:#00d4ff;">تفكير بشري</strong>، زي:
+                </p>
+                <ul>
+                    <li>يفهم كلام</li>
+                    <li>يتعلم من البيانات</li>
+                    <li>يجاوب أسئلة</li>
+                    <li>يتعرف على الصور</li>
+                    <li>يترجم</li>
+                    <li>يتوقع حاجات</li>
+                    <li>ينشئ صور أو فيديو أو كود</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Quick Examples -->
+        <div class="section">
+            <h2>⚡ مثال سريع</h2>
+            <div class="examples-box">
+                <ul>
+                    <li>لما تكلم مساعد ذكي → ده <strong>AI</strong></li>
+                    <li>لما الموبايل يحسن الصورة تلقائي → <strong>AI</strong></li>
+                    <li>لما موقع يقترحلك فيديوهات → <strong>AI</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- AI Fields -->
+        <div class="section">
+            <h2>🎯 مجالات الـ AI</h2>
+
+            <div class="field-card">
+                <h3>1. تعلم الآلة (Machine Learning)</h3>
+                <p>الكمبيوتر بيتعلم من بيانات ويطلع قرارات أو توقعات.</p>
+                <div class="examples">
+                    <strong>أمثلة:</strong> توقع أسعار · كشف الاحتيال · اقتراح محتوى
+                </div>
+            </div>
+
+            <div class="field-card">
+                <h3>2. التعلم العميق (Deep Learning)</h3>
+                <p>جزء متطور من ML بيستخدم شبكات عصبية.</p>
+                <div class="examples">
+                    <strong>أمثلة:</strong> التعرف على الوجوه · توليد الصور · السيارات ذاتية القيادة
+                </div>
+            </div>
+
+            <div class="field-card">
+                <h3>3. معالجة اللغة (NLP)</h3>
+                <p>فهم اللغة البشرية.</p>
+                <div class="examples">
+                    <strong>أمثلة:</strong> الشات بوت · الترجمة · تلخيص النصوص
+                </div>
+            </div>
+
+            <div class="field-card">
+                <h3>4. رؤية الكمبيوتر (Computer Vision)</h3>
+                <p>فهم الصور والفيديو.</p>
+                <div class="examples">
+                    <strong>أمثلة:</strong> كاميرات ذكية · قراءة لوحات العربيات · فلترة الصور
+                </div>
+            </div>
+
+            <div class="field-card">
+                <h3>5. الذكاء التوليدي (Generative AI)</h3>
+                <p>يخلق محتوى جديد.</p>
+                <div class="examples">
+                    <strong>أمثلة:</strong> كتابة · صور · فيديو · موسيقى
+                </div>
+            </div>
+
+            <div class="field-card">
+                <h3>6. الروبوتات (Robotics)</h3>
+                <p>ربط الذكاء بالآلات.</p>
+                <div class="examples">
+                    <strong>أمثلة:</strong> روبوتات المصانع · روبوتات التوصيل
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Roadmap -->
+        <div class="section">
+            <div class="roadmap">
+                <h2>🚀 لو عايز تدخل المجال تبدأ بإيه؟</h2>
+                <ol>
+                    <li>إنجليزي أساسي</li>
+                    <li>أساسيات كمبيوتر</li>
+                    <li>Python</li>
+                    <li>رياضيات بسيطة (جبر + احتمالات)</li>
+                    <li>Machine Learning</li>
+                    <li>مشاريع صغيرة</li>
+                </ol>
+
+                <p style="margin-top:20px; color:#ccc;">
+                    ومش لازم تبقى عبقري رياضيات عشان تبدأ.
+                </p>
+
+                <div class="highlight">
+                    <strong>لو هدفك شغل بسرعة:</strong><br>
+                    Python → AI Basics → تعمل مشاريع → تتعلم أدوات الـ AI → تبني حاجات بنفسك
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>صنع بحب <span class="heart">❤</span> | دليلك إلى عالم الذكاء الاصطناعي</p>
+            <p style="margin-top:10px; color:#555;">2026</p>
+        </div>
+    </div>
+</body>
+</html>
